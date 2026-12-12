@@ -16,7 +16,7 @@
   // --- 2. Dark / Light Theme Toggle --------------------------
   const themeToggle = document.getElementById('theme-toggle');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const THEME_KEY = 'surya-portfolio-theme';
+  const THEME_KEY = 'surya-portfolio-theme-v2';
 
   let savedTheme = null;
   try {
@@ -24,12 +24,12 @@
   } catch {
     // Storage may be unavailable in private or restricted environments.
   }
-  const initialTheme = savedTheme === 'light' ? 'light' : 'dark';
+  const initialTheme = savedTheme === 'dark' ? 'dark' : 'light';
 
   function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
     if (themeMeta) {
-      themeMeta.content = theme === 'light' ? '#f8fafc' : '#0b0f19';
+      themeMeta.content = theme === 'light' ? '#ffffff' : '#0b0f19';
     }
     if (themeToggle) {
       themeToggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
