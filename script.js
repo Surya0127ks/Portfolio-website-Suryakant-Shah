@@ -29,7 +29,7 @@
   function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
     if (themeMeta) {
-      themeMeta.content = theme === 'light' ? '#ffffff' : '#0b0f19';
+      themeMeta.content = theme === 'light' ? '#ffffff' : '#09090b';
     }
     if (themeToggle) {
       themeToggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
