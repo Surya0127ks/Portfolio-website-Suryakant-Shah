@@ -198,19 +198,19 @@
     const scriptLines = [
       {
         cmd: 'whoami',
-        output: 'Suryakant Shah — Full-Stack & AI Developer'
+        output: 'Suryakant Shah — MCA Fresher & Learner'
       },
       {
         cmd: 'cat education.txt',
-        output: 'MCA @ SRHU (2024–2026) · CGPA: 8.6 / 10'
+        output: 'MCA @ SRHU (2024–2026) · CGPA: 8.6 / 10 · 6 Mo. Intern'
       },
       {
-        cmd: 'cat stack.json',
-        output: '{ backend: ["C#", "ASP.NET Core", "Node.js", "Python (FastAPI)"], frontend: ["Angular", "React", "Electron"], ai: ["Azure OpenAI", "Tool Calling", "Groq"] }'
+        cmd: 'cat learning.json',
+        output: '{ core: [".NET / C#", "Angular", "React", "PostgreSQL"], ai: ["Azure OpenAI", "Groq"], basics: ["Python (FastAPI)"] }'
       },
       {
-        cmd: 'status --role',
-        output: 'Open to Full-Stack / Backend / AI Engineer roles'
+        cmd: 'status --goal',
+        output: 'Looking for a fresher developer role to learn & contribute'
       }
     ];
 
