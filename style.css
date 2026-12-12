@@ -6,7 +6,7 @@
 
 /* ---- Design Tokens --------------------------------------- */
 :root {
-  /* Dark Black & Dark Red Theme (Default) */
+  /* Dark Black & Bright Red Theme (Default) */
   --bg:           #050506;
   --bg-darker:    #020203;
   --surface:      #0b0b0d;
@@ -14,14 +14,14 @@
   --surface-card: rgba(13, 11, 12, 0.92);
   --border:       rgba(255, 255, 255, 0.08);
   --border-sub:   rgba(255, 255, 255, 0.05);
-  --border-red:   rgba(185, 28, 28, 0.28);
-  --border-hover: rgba(220, 38, 38, 0.55);
+  --border-red:   rgba(239, 68, 68, 0.34);
+  --border-hover: rgba(239, 68, 68, 0.68);
 
-  --accent:       #9e1118;
+  --accent:       #dc2626;
   --accent-hover: #b91c1c;
-  --accent-deep:  #6b0b10;
-  --accent-light: rgba(158, 17, 24, 0.18);
-  --accent-text:  #e03c3c;
+  --accent-deep:  #991b1b;
+  --accent-light: rgba(220, 38, 38, 0.16);
+  --accent-text:  #ff3b3b;
 
   --text-primary:   #f5f5f5;
   --text-secondary: #a1a1aa;
@@ -38,7 +38,7 @@
 
   --shadow-sm:   0 2px 10px rgba(0, 0, 0, 0.45);
   --shadow-md:   0 14px 36px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 38px rgba(158, 17, 24, 0.22);
+  --shadow-glow: 0 0 42px rgba(239, 68, 68, 0.24);
 
   --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
   --transition:  transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
@@ -57,14 +57,14 @@
   --surface-card: #ffffff;
   --border:       #e5dede;
   --border-sub:   #efe9e9;
-  --border-red:   rgba(158, 17, 24, 0.22);
-  --border-hover: rgba(158, 17, 24, 0.5);
+  --border-red:   rgba(220, 38, 38, 0.26);
+  --border-hover: rgba(220, 38, 38, 0.55);
 
-  --accent:       #9e1118;
-  --accent-hover: #7f0d13;
-  --accent-deep:  #6b0b10;
-  --accent-light: rgba(158, 17, 24, 0.08);
-  --accent-text:  #9e1118;
+  --accent:       #dc2626;
+  --accent-hover: #b91c1c;
+  --accent-deep:  #991b1b;
+  --accent-light: rgba(220, 38, 38, 0.08);
+  --accent-text:  #dc2626;
 
   --text-primary:   #121011;
   --text-secondary: #4a4345;
@@ -72,7 +72,7 @@
 
   --shadow-sm:   0 2px 8px rgba(18, 16, 17, 0.05);
   --shadow-md:   0 12px 28px rgba(18, 16, 17, 0.08);
-  --shadow-glow: 0 0 30px rgba(158, 17, 24, 0.12);
+  --shadow-glow: 0 0 32px rgba(220, 38, 38, 0.14);
   color-scheme: light;
 }
 
@@ -285,7 +285,7 @@ img, svg {
 
 .topbar.is-scrolled {
   background: rgba(5, 5, 6, 0.94);
-  border-bottom-color: rgba(185, 28, 28, 0.22);
+  border-bottom-color: rgba(239, 68, 68, 0.28);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
 }
 
@@ -295,7 +295,7 @@ img, svg {
 
 :root[data-theme="light"] .topbar.is-scrolled {
   background: rgba(250, 249, 249, 0.96);
-  border-bottom-color: rgba(158, 17, 24, 0.16);
+  border-bottom-color: rgba(220, 38, 38, 0.2);
   box-shadow: 0 8px 24px rgba(18, 16, 17, 0.06);
 }
 
@@ -333,18 +333,18 @@ img, svg {
   display: grid;
   place-items: center;
   border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
-  border: 1px solid rgba(224, 60, 60, 0.35);
+  background: linear-gradient(135deg, #ef3333 0%, var(--accent-hover) 100%);
+  border: 1px solid rgba(255, 80, 80, 0.45);
   color: #fff;
   font-size: 16px;
   font-weight: 700;
-  box-shadow: 0 3px 12px rgba(158, 17, 24, 0.38);
+  box-shadow: 0 3px 14px rgba(220, 38, 38, 0.42);
   transition: transform 0.24s var(--ease-out), box-shadow 0.24s ease;
 }
 
 .brand:hover .brand-avatar {
   transform: translateY(-1px);
-  box-shadow: 0 5px 16px rgba(158, 17, 24, 0.55);
+  box-shadow: 0 5px 18px rgba(239, 68, 68, 0.6);
 }
 
 .brand-text {
@@ -398,18 +398,18 @@ img, svg {
   padding: 8px 16px;
   border-radius: var(--radius-pill);
   background: var(--accent);
-  border: 1px solid rgba(224, 60, 60, 0.35);
+  border: 1px solid rgba(255, 85, 85, 0.42);
   color: #fff;
   font-size: 13px;
   font-weight: 600;
-  box-shadow: 0 2px 10px rgba(158, 17, 24, 0.3);
+  box-shadow: 0 2px 12px rgba(220, 38, 38, 0.36);
   transition: background-color 0.2s ease, transform 0.22s var(--ease-out), box-shadow 0.22s ease;
 }
 
 .nav-cta:hover {
-  background: var(--accent-hover);
+  background: #e62b2b;
   transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(158, 17, 24, 0.45);
+  box-shadow: 0 4px 18px rgba(239, 68, 68, 0.55);
 }
 
 .header-actions {
@@ -547,8 +547,8 @@ img, svg {
   pointer-events: none;
   z-index: 0;
   background-image:
-    radial-gradient(ellipse 58% 55% at 78% 24%, rgba(158, 17, 24, 0.24) 0%, transparent 68%),
-    radial-gradient(ellipse 45% 45% at 12% 84%, rgba(107, 11, 16, 0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 58% 55% at 78% 24%, rgba(220, 38, 38, 0.28) 0%, transparent 68%),
+    radial-gradient(ellipse 45% 45% at 12% 84%, rgba(185, 28, 28, 0.20) 0%, transparent 65%),
     linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
@@ -559,8 +559,8 @@ img, svg {
 
 :root[data-theme="light"] .hero-bg {
   background-image:
-    radial-gradient(ellipse 55% 50% at 78% 24%, rgba(158, 17, 24, 0.09) 0%, transparent 68%),
-    radial-gradient(ellipse 45% 45% at 12% 84%, rgba(158, 17, 24, 0.05) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 78% 24%, rgba(220, 38, 38, 0.11) 0%, transparent 68%),
+    radial-gradient(ellipse 45% 45% at 12% 84%, rgba(220, 38, 38, 0.06) 0%, transparent 65%),
     linear-gradient(to right, rgba(18, 16, 17, 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(18, 16, 17, 0.035) 1px, transparent 1px);
 }
@@ -633,14 +633,14 @@ img, svg {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #f87171 0%, #dc2626 45%, #9e1118 100%);
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff2e2e 45%, #dc2626 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 :root[data-theme="light"] .gradient-text {
-  background: linear-gradient(135deg, #b91c1c 0%, #7f0d13 100%);
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -687,17 +687,17 @@ img, svg {
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, #b3141c 0%, var(--accent) 100%);
+  background: linear-gradient(180deg, #e02828 0%, #b91c1c 100%);
   color: #fff;
-  border: 1px solid rgba(224, 60, 60, 0.45);
-  box-shadow: 0 4px 16px rgba(158, 17, 24, 0.35);
+  border: 1px solid rgba(255, 85, 85, 0.5);
+  box-shadow: 0 4px 18px rgba(220, 38, 38, 0.38);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(180deg, #c91821 0%, var(--accent-hover) 100%);
-  border-color: rgba(239, 68, 68, 0.65);
+  background: linear-gradient(180deg, #ef3434 0%, #cc1d1d 100%);
+  border-color: rgba(255, 110, 110, 0.72);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(158, 17, 24, 0.5);
+  box-shadow: 0 8px 26px rgba(239, 68, 68, 0.52);
 }
 
 .btn-primary:hover svg {
@@ -781,7 +781,7 @@ img, svg {
   border-top: 1px solid var(--border-red);
   border-radius: var(--radius-lg);
   padding: 26px;
-  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(224, 60, 60, 0.18);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 59, 59, 0.28);
   position: relative;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -1067,14 +1067,14 @@ img, svg {
 
 .btn-card-primary {
   background: var(--accent);
-  border: 1px solid rgba(224, 60, 60, 0.4);
+  border: 1px solid rgba(255, 85, 85, 0.45);
   color: #fff;
 }
 
 .btn-card-primary:hover {
-  background: var(--accent-hover);
+  background: #e62b2b;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(158, 17, 24, 0.35);
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.42);
 }
 
 .btn-card-ghost {
@@ -1126,7 +1126,7 @@ img, svg {
 .skill-box:hover {
   border-color: var(--border-hover);
   transform: translateY(-3px);
-  box-shadow: var(--shadow-sm), 0 0 24px rgba(158, 17, 24, 0.12);
+  box-shadow: var(--shadow-sm), 0 0 26px rgba(239, 68, 68, 0.16);
 }
 
 .skill-category-num {
@@ -1179,7 +1179,7 @@ img, svg {
 .timeline-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--accent-text);
   border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
   padding: 32px;
   box-shadow: var(--shadow-sm);
@@ -1189,7 +1189,7 @@ img, svg {
 .timeline-card:hover {
   border-color: var(--border-hover);
   border-left-color: var(--accent-text);
-  box-shadow: var(--shadow-md), -4px 0 24px rgba(158, 17, 24, 0.14);
+  box-shadow: var(--shadow-md), -4px 0 26px rgba(239, 68, 68, 0.22);
 }
 
 @media (max-width: 640px) {
@@ -1454,7 +1454,7 @@ img, svg {
   width: 340px;
   height: 340px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(158, 17, 24, 0.24) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.28) 0%, transparent 70%);
   pointer-events: none;
 }
 
