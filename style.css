@@ -641,10 +641,10 @@ img, svg {
 }
 
 .hero-title {
-  font-size: clamp(40px, 6vw, 76px);
+  font-size: clamp(40px, 5.2vw, 68px);
   font-weight: 800;
   letter-spacing: -0.04em;
-  line-height: 1.04;
+  line-height: 1.06;
   color: var(--text-strong);
   margin-bottom: var(--space-3);
 }

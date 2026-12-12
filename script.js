@@ -206,7 +206,7 @@
       },
       {
         cmd: 'cat stack.json',
-        output: '{ backend: ["ASP.NET Core", "FastAPI"], frontend: ["Angular", "React", "Electron"], db: ["PostgreSQL", "SQL Server"] }'
+        output: '{ backend: ["ASP.NET Core", "C#", "FastAPI"], frontend: ["Angular", "React", "Electron"], ai: ["Azure OpenAI", "Tool Calling", "Groq"] }'
       },
       {
         cmd: 'status --role',
