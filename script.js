@@ -163,7 +163,7 @@
             }
           });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+        { threshold: 0.02, rootMargin: '0px 0px -10px 0px' }
       );
 
       hiddenNodes.forEach((el) => observer.observe(el));
