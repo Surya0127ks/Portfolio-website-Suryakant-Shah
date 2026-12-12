@@ -646,6 +646,15 @@ img, svg {
   letter-spacing: -0.04em;
   line-height: 1.06;
   color: var(--text-strong);
+  margin-bottom: var(--space-2);
+}
+
+.hero-stack-bracket {
+  font-family: var(--font-mono);
+  font-size: clamp(13px, 1.5vw, 15px);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--secondary);
   margin-bottom: var(--space-3);
 }
 
