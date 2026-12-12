@@ -1,11 +1,56 @@
 // ============================================================
 // SURYAKANT SHAH — PORTFOLIO INTERACTION SCRIPT
+// Vanilla JS · No external runtime dependencies except Lucide
 // ============================================================
 
 (function () {
   'use strict';
 
-  // --- Mobile Navigation ---
+  // --- 1. Initialize Lucide Icons ----------------------------
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // --- 2. Dark / Light Theme Toggle --------------------------
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const THEME_KEY = 'surya-portfolio-theme';
+
+  let savedTheme = null;
+  try {
+    savedTheme = window.localStorage.getItem(THEME_KEY);
+  } catch {
+    // Storage may be unavailable in private or restricted environments.
+  }
+  const initialTheme = savedTheme === 'light' ? 'light' : 'dark';
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    if (themeMeta) {
+      themeMeta.content = theme === 'light' ? '#f8fafc' : '#0b0f19';
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    }
+  }
+
+  applyTheme(initialTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      try {
+        window.localStorage.setItem(THEME_KEY, nextTheme);
+      } catch {
+        // Theme change still applies for the active session.
+      }
+      applyTheme(nextTheme);
+    });
+  }
+
+  // --- 3. Mobile Hamburger Menu ------------------------------
   const menuToggle = document.getElementById('menu-toggle');
   const mainNav = document.getElementById('main-nav');
 
@@ -13,7 +58,7 @@
     const setMenuOpen = (isOpen) => {
       mainNav.classList.toggle('is-open', isOpen);
       menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
     };
 
     menuToggle.addEventListener('click', () => {
@@ -21,9 +66,7 @@
     });
 
     mainNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        setMenuOpen(false);
-      });
+      link.addEventListener('click', () => setMenuOpen(false));
     });
 
     document.addEventListener('click', (e) => {
@@ -40,190 +83,77 @@
     });
   }
 
-  // --- Dynamic Year in Footer ---
-  const yearEl = document.getElementById('year');
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
-
-  // --- Light / Dark Theme Toggle (Default: Eye-Comfort Light) ---
-  const themeToggle = document.getElementById('theme-toggle');
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const THEME_STORAGE_KEY = 'portfolio-theme-mode';
-
-  let savedTheme = null;
-  try {
-    savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
-  } catch {
-    // Storage can be unavailable in private or restricted browsing contexts.
-  }
-  const initialTheme = savedTheme === 'dark' ? 'dark' : 'light';
-
-  function applyTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    if (themeMeta) {
-      themeMeta.content = theme === 'dark' ? '#111214' : '#f7f6f4';
-    }
-    if (themeToggle) {
-      themeToggle.setAttribute('aria-label', `Switch to ${theme === 'light' ? 'dark' : 'light'} mode`);
-    }
-  }
-
-  applyTheme(initialTheme);
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const currentTheme = document.documentElement.dataset.theme;
-      const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
-      try {
-        window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-      } catch {
-        // The theme still changes for this visit when storage is unavailable.
-      }
-      applyTheme(nextTheme);
-    });
-  }
-
-  // --- One-Click Copy Email ---
-  const copyEmailBtn = document.getElementById('copy-email-btn');
-  const copyEmailLabel = document.getElementById('copy-email-label');
-
-  if (copyEmailBtn && copyEmailLabel) {
-    let copyTimer = null;
-
-    const showCopiedState = () => {
-      copyEmailBtn.classList.add('is-copied');
-      copyEmailLabel.textContent = 'Copied!';
-      window.clearTimeout(copyTimer);
-      copyTimer = window.setTimeout(() => {
-        copyEmailBtn.classList.remove('is-copied');
-        copyEmailLabel.textContent = 'Copy Email';
-      }, 2000);
-    };
-
-    const fallbackCopy = (text) => {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        if (document.execCommand('copy')) {
-          showCopiedState();
-        }
-      } finally {
-        document.body.removeChild(textarea);
-      }
-    };
-
-    copyEmailBtn.addEventListener('click', async () => {
-      const email = copyEmailBtn.dataset.copyEmail || 'Suryakants280@gmail.com';
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(email);
-          showCopiedState();
-          return;
-        } catch {
-          // Fall through to legacy textarea copy if clipboard permission is denied.
-        }
-      }
-      fallbackCopy(email);
-    });
-  }
-
-  // --- Topbar Scroll State, Progress Bar & Active Nav Spy ---
-  const topbar = document.querySelector('.topbar');
+  // --- 4. Scroll Progress Bar & Active Nav Link Highlight ----
+  const navbar = document.getElementById('navbar');
   const scrollProgress = document.getElementById('scroll-progress');
   const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
-  const navSections = navLinks
+  const navTargets = navLinks
     .map((link) => {
-      const id = link.getAttribute('href').slice(1);
-      const section = document.getElementById(id);
+      const section = document.getElementById(link.getAttribute('href').slice(1));
       return section ? { link, section } : null;
     })
     .filter(Boolean);
 
   let scrollTicking = false;
 
-  function updateScrollUI() {
+  function updateScrollState() {
     scrollTicking = false;
     const scrollY = window.scrollY || window.pageYOffset;
 
-    if (topbar) {
-      topbar.classList.toggle('is-scrolled', scrollY > 12);
+    if (navbar) {
+      navbar.classList.toggle('is-scrolled', scrollY > 12);
     }
 
     if (scrollProgress) {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
-      scrollProgress.style.setProperty('--scroll-progress', progress.toFixed(4));
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+      scrollProgress.style.setProperty('--scroll-progress', ratio.toFixed(4));
     }
 
-    if (navSections.length > 0) {
+    if (navTargets.length > 0) {
       const offset = 140;
       let activeLink = null;
-      for (const item of navSections) {
+      for (const item of navTargets) {
         if (item.section.getBoundingClientRect().top <= offset) {
           activeLink = item.link;
         }
       }
-      navLinks.forEach((link) => {
-        link.classList.toggle('is-active', link === activeLink);
-      });
+      navLinks.forEach((link) => link.classList.toggle('is-active', link === activeLink));
     }
   }
 
-  function requestScrollUI() {
+  function requestScrollUpdate() {
     if (!scrollTicking) {
       scrollTicking = true;
-      window.requestAnimationFrame(updateScrollUI);
+      window.requestAnimationFrame(updateScrollState);
     }
   }
 
-  updateScrollUI();
-  window.addEventListener('scroll', requestScrollUI, { passive: true });
-  window.addEventListener('resize', requestScrollUI, { passive: true });
+  updateScrollState();
+  window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+  window.addEventListener('resize', requestScrollUpdate, { passive: true });
 
-  // --- Motion Enhancements (Respects Reduced Motion) ---
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // --- 5. Scroll Reveal Animations (IntersectionObserver) ----
+  const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
 
-  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-    // 1. Scroll Reveal Animations
-    const revealGroups = [
-      { selector: '.section > .container > .section-tag, .section > .container > .section-title, .section-header-row, .about-lead', step: 0 },
-      { selector: '.timeline-card', step: 0 },
-      { selector: '.project-card', step: 80 },
-      { selector: '.skill-box', step: 60 },
-      { selector: '.about-body p', step: 80 },
-      { selector: '.highlight-item', step: 80 },
-      { selector: '.edu-card, .cert-list', step: 80 },
-      { selector: '.contact-box', step: 0 }
-    ];
+  if (!prefersReducedMotion && 'IntersectionObserver' in window && revealNodes.length > 0) {
+    const cutoff = window.innerHeight * 0.94;
+    const hiddenNodes = [];
 
-    const revealElements = [];
-    const viewportCutoff = window.innerHeight * 0.94;
-
-    revealGroups.forEach(({ selector, step }) => {
-      const items = document.querySelectorAll(selector);
-      items.forEach((el, index) => {
-        if (el.classList.contains('reveal-ready')) {
-          return;
-        }
-        const rect = el.getBoundingClientRect();
-        if (rect.top < viewportCutoff) {
-          return;
-        }
-        if (step > 0) {
-          el.style.setProperty('--reveal-delay', `${Math.min(index * step, 240)}ms`);
-        }
-        el.classList.add('reveal-ready');
-        revealElements.push(el);
-      });
+    revealNodes.forEach((el) => {
+      if (el.getBoundingClientRect().top < cutoff) {
+        return;
+      }
+      const siblings = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.hasAttribute('data-reveal')) : [];
+      const siblingIdx = siblings.indexOf(el);
+      if (siblingIdx > 0) {
+        el.style.setProperty('--reveal-delay', `${Math.min(siblingIdx * 70, 240)}ms`);
+      }
+      el.classList.add('reveal-ready');
+      hiddenNodes.push(el);
     });
 
-    if (revealElements.length > 0) {
+    if (hiddenNodes.length > 0) {
       const observer = new IntersectionObserver(
         (entries, obs) => {
           entries.forEach((entry) => {
@@ -233,45 +163,288 @@
             }
           });
         },
-        {
-          threshold: 0.08,
-          rootMargin: '0px 0px -36px 0px'
-        }
+        { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
       );
 
-      revealElements.forEach((el) => observer.observe(el));
+      hiddenNodes.forEach((el) => observer.observe(el));
 
-      const revealPassedItems = () => {
-        const triggerLine = window.innerHeight * 0.96;
-        revealElements.forEach((el) => {
-          if (!el.classList.contains('is-visible')) {
-            const rect = el.getBoundingClientRect();
-            if (rect.top < triggerLine) {
-              el.classList.add('is-visible');
-              observer.unobserve(el);
-            }
+      const revealPassed = () => {
+        const trigger = window.innerHeight * 0.96;
+        hiddenNodes.forEach((el) => {
+          if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top < trigger) {
+            el.classList.add('is-visible');
+            observer.unobserve(el);
           }
         });
       };
 
-      window.addEventListener('hashchange', () => window.setTimeout(revealPassedItems, 120));
-      window.addEventListener('scroll', () => {
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
-          revealPassedItems();
-        }
-      }, { passive: true });
+      window.addEventListener('hashchange', () => window.setTimeout(revealPassed, 120));
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+            revealPassed();
+          }
+        },
+        { passive: true }
+      );
     }
+  }
 
-    // 2. Subtle Pointer Spotlight on Cards (Desktop Fine Pointers)
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      const spotlightCards = document.querySelectorAll('.bento-card, .project-card, .skill-box, .edu-card');
-      spotlightCards.forEach((card) => {
-        card.addEventListener('pointermove', (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-        });
+  // --- 6. Hero Terminal Typing Effect ------------------------
+  const terminalBody = document.getElementById('terminal-body');
+
+  if (terminalBody) {
+    const scriptLines = [
+      {
+        cmd: 'whoami',
+        output: 'Suryakant Shah — Full-Stack & AI Developer'
+      },
+      {
+        cmd: 'cat education.txt',
+        output: 'MCA @ SRHU (2024–2026) · CGPA: 8.6 / 10'
+      },
+      {
+        cmd: 'cat stack.json',
+        output: '{ backend: ["ASP.NET Core", "FastAPI"], frontend: ["Angular", "React", "Electron"], db: ["PostgreSQL", "SQL Server"] }'
+      },
+      {
+        cmd: 'status --role',
+        output: 'Open to Full-Stack / Backend / AI Engineer roles'
+      }
+    ];
+
+    const createLineRow = () => {
+      const line = document.createElement('div');
+      line.className = 'term-line';
+      const prompt = document.createElement('span');
+      prompt.className = 'term-prompt';
+      prompt.textContent = '$';
+      const cmdSpan = document.createElement('span');
+      cmdSpan.className = 'term-cmd';
+      line.append(prompt, cmdSpan);
+      terminalBody.appendChild(line);
+      return { line, cmdSpan };
+    };
+
+    const appendCursor = (target) => {
+      const cursor = document.createElement('span');
+      cursor.className = 'term-cursor';
+      cursor.setAttribute('aria-hidden', 'true');
+      target.appendChild(cursor);
+      return cursor;
+    };
+
+    const renderStaticTerminal = () => {
+      terminalBody.textContent = '';
+      scriptLines.forEach(({ cmd, output }) => {
+        const { line, cmdSpan } = createLineRow();
+        cmdSpan.textContent = cmd;
+        const out = document.createElement('span');
+        out.className = 'term-out';
+        out.textContent = output;
+        line.appendChild(out);
       });
+      const { line } = createLineRow();
+      appendCursor(line);
+    };
+
+    if (prefersReducedMotion) {
+      renderStaticTerminal();
+    } else {
+      const sleep = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+
+      (async () => {
+        for (const item of scriptLines) {
+          const { line, cmdSpan } = createLineRow();
+          const cursor = appendCursor(line);
+
+          for (let i = 0; i < item.cmd.length; i += 1) {
+            cmdSpan.textContent += item.cmd[i];
+            await sleep(34);
+          }
+
+          await sleep(160);
+          cursor.remove();
+
+          const out = document.createElement('span');
+          out.className = 'term-out';
+          out.textContent = item.output;
+          line.appendChild(out);
+          await sleep(220);
+        }
+
+        const { line: finalLine } = createLineRow();
+        appendCursor(finalLine);
+      })();
     }
+  }
+
+  // --- 7. Copy Email Button ----------------------------------
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyLabel = document.getElementById('copy-email-label');
+
+  if (copyBtn && copyLabel) {
+    let timer = null;
+
+    const markCopied = () => {
+      copyBtn.classList.add('is-copied');
+      copyLabel.textContent = 'Email Copied!';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+        copyLabel.textContent = 'Copy Email Address';
+      }, 2000);
+    };
+
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.copyEmail || 'Suryakants280@gmail.com';
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(email);
+          markCopied();
+          return;
+        } catch {
+          // Fall through to textarea copy fallback.
+        }
+      }
+      const textarea = document.createElement('textarea');
+      textarea.value = email;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        if (document.execCommand('copy')) {
+          markCopied();
+        }
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    });
+  }
+
+  // --- 8. Contact Form Validation & Submission ---------------
+  const contactForm = document.getElementById('contact-form');
+  const formStatus = document.getElementById('form-status');
+  const submitBtn = document.getElementById('form-submit-btn');
+
+  if (contactForm && formStatus && submitBtn) {
+    const nameInput = document.getElementById('contact-name');
+    const emailInput = document.getElementById('contact-email');
+    const msgInput = document.getElementById('contact-message');
+    const nameErr = document.getElementById('error-name');
+    const emailErr = document.getElementById('error-email');
+    const msgErr = document.getElementById('error-message');
+
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    const setFieldError = (input, errEl, message) => {
+      if (!input || !errEl) return;
+      errEl.textContent = message;
+      input.classList.toggle('is-invalid', Boolean(message));
+      input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    };
+
+    const validateForm = () => {
+      let isValid = true;
+      const nameVal = nameInput.value.trim();
+      const emailVal = emailInput.value.trim();
+      const msgVal = msgInput.value.trim();
+
+      if (nameVal.length < 2) {
+        setFieldError(nameInput, nameErr, 'Please enter your name (at least 2 characters).');
+        isValid = false;
+      } else {
+        setFieldError(nameInput, nameErr, '');
+      }
+
+      if (!EMAIL_REGEX.test(emailVal)) {
+        setFieldError(emailInput, emailErr, 'Please enter a valid email address.');
+        isValid = false;
+      } else {
+        setFieldError(emailInput, emailErr, '');
+      }
+
+      if (msgVal.length < 10) {
+        setFieldError(msgInput, msgErr, 'Please enter a short message (at least 10 characters).');
+        isValid = false;
+      } else {
+        setFieldError(msgInput, msgErr, '');
+      }
+
+      return isValid;
+    };
+
+    [
+      [nameInput, nameErr],
+      [emailInput, emailErr],
+      [msgInput, msgErr]
+    ].forEach(([input, errEl]) => {
+      input?.addEventListener('input', () => {
+        if (input.classList.contains('is-invalid')) {
+          setFieldError(input, errEl, '');
+        }
+      });
+    });
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      formStatus.className = 'form-status';
+      formStatus.textContent = '';
+
+      if (!validateForm()) {
+        return;
+      }
+
+      const actionUrl = contactForm.getAttribute('action') || '';
+      const isPlaceholder = actionUrl.includes('your-form-id') || actionUrl === '#';
+
+      submitBtn.disabled = true;
+
+      if (isPlaceholder) {
+        // Fallback smoothly when Formspree ID has not been configured yet.
+        const subject = encodeURIComponent(`Portfolio inquiry from ${nameInput.value.trim()}`);
+        const body = encodeURIComponent(
+          `Name: ${nameInput.value.trim()}\nEmail: ${emailInput.value.trim()}\n\n${msgInput.value.trim()}`
+        );
+        formStatus.className = 'form-status is-success';
+        formStatus.textContent =
+          'Message validated! Opening your email client — or email Suryakants280@gmail.com directly.';
+        window.location.href = `mailto:Suryakants280@gmail.com?subject=${subject}&body=${body}`;
+        contactForm.reset();
+        submitBtn.disabled = false;
+        return;
+      }
+
+      try {
+        const res = await fetch(actionUrl, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { Accept: 'application/json' }
+        });
+
+        if (res.ok) {
+          formStatus.className = 'form-status is-success';
+          formStatus.textContent = 'Thanks for reaching out! Your message has been sent.';
+          contactForm.reset();
+        } else {
+          throw new Error('Submission failed');
+        }
+      } catch {
+        formStatus.className = 'form-status is-error';
+        formStatus.textContent =
+          'Could not submit right now. Please email Suryakants280@gmail.com directly.';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
+
+  // --- 9. Auto-Updating Copyright Year -----------------------
+  const yearEl = document.getElementById('year');
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
   }
 })();
