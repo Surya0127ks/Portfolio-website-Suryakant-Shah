@@ -6,20 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f7f6f4">
     <meta name="description"
-        content="Suryakant Shah — Full Stack Developer & MCA Graduate from Dehradun. Experienced in ASP.NET Core, Angular, Python, FastAPI, and AI integrations.">
+        content="Suryakant Shah — Full Stack Developer & MCA Graduate (8.6 CGPA). Built production Azure OpenAI tool-calling features in ASP.NET Core & Angular, plus FastAPI and React apps.">
 
-    <!-- Open Graph -->
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23a61c24'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='700' font-size='36'%3ES%3C/text%3E%3C/svg%3E">
+
+    <!-- Canonical & Open Graph -->
+    <link rel="canonical" href="https://suryakant-shah.vercel.app/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Suryakant Shah — Full Stack Developer">
-    <meta property="og:description"
-        content="Portfolio of Suryakant Shah — Full Stack Developer specializing in .NET, Angular, FastAPI, and LLM integrations.">
+    <meta property="og:url" content="https://suryakant-shah.vercel.app/">
     <meta property="og:site_name" content="Suryakant Shah Portfolio">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Suryakant Shah — Full Stack Developer">
+    <meta property="og:title" content="Suryakant Shah — Full-Stack .NET &amp; AI Developer">
+    <meta property="og:description"
+        content="MCA Graduate (8.6 CGPA) building production web applications across ASP.NET Core, Angular, Python, FastAPI, and Azure OpenAI tool calling.">
+    <meta property="og:image" content="https://suryakant-shah.vercel.app/og-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Suryakant Shah — Full-Stack .NET &amp; AI Developer">
     <meta name="twitter:description"
-        content="Portfolio of Suryakant Shah — Full Stack Developer specializing in .NET, Angular, FastAPI, and LLM integrations.">
+        content="MCA Graduate (8.6 CGPA) building production web applications across ASP.NET Core, Angular, Python, FastAPI, and Azure OpenAI tool calling.">
+    <meta name="twitter:image" content="https://suryakant-shah.vercel.app/og-preview.png">
 
-    <title>Suryakant Shah — Full Stack Developer</title>
+    <title>Suryakant Shah — Full-Stack .NET &amp; AI Developer</title>
 
     <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,8 +38,8 @@
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=20261212-v10">
-    <script src="script.js?v=20261212-v10" defer></script>
+    <link rel="stylesheet" href="style.css?v=20261212-v11">
+    <script src="script.js?v=20261212-v11" defer></script>
 </head>
 
 <body>
@@ -44,17 +54,16 @@
             </a>
 
             <nav class="nav" id="main-nav" aria-label="Main navigation">
-                <a href="#about" class="nav-link">About</a>
+                <a href="#experience" class="nav-link">Experience</a>
                 <a href="#work" class="nav-link">Projects</a>
                 <a href="#skills" class="nav-link">Skills</a>
-                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#about" class="nav-link">About</a>
                 <a href="#education" class="nav-link">Education</a>
-                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Suryakants280%40gmail.com"
-                    class="nav-cta" target="_blank" rel="noopener noreferrer">Contact ↗</a>
+                <a href="#contact" class="nav-cta">Contact</a>
             </nav>
 
             <div class="header-actions">
-                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme">
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
                     <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
@@ -96,16 +105,14 @@
                     </div>
 
                     <h1 class="hero-title">
-                        Full-stack <span class="gradient-text">developer.</span>
+                        Full-stack <span class="gradient-text">.NET &amp; AI</span> developer.
                     </h1>
 
                     <p class="hero-description">
                         I'm <strong>Suryakant Shah</strong>, an MCA graduate from Swami Rama Himalayan University,
-                        Dehradun.
-                        During my internship at Virtuevise Technologies, I contributed to a live Dealership Management
-                        System
-                        and integrated an Azure OpenAI assistant with ASP.NET Core. I specialize across .NET, Angular,
-                        Python, and FastAPI.
+                        Dehradun (8.6 CGPA). During my internship at Virtuevise Technologies, I built an Azure OpenAI
+                        assistant with tool calling across 6 live Dealership Management System modules. I build across
+                        ASP.NET Core, Angular, Python, and FastAPI.
                     </p>
 
                     <div class="hero-actions">
@@ -116,9 +123,9 @@
                                 <path d="m6 9 6 6 6-6" />
                             </svg>
                         </a>
-                        <a class="btn btn-secondary" href="Suryakant_Shah_Resume.pdf"
-                            download="Suryakant_Shah_Resume.pdf">
-                            Download Résumé
+                        <a class="btn btn-secondary" href="Suryakant_Shah_Resume.pdf" target="_blank"
+                            rel="noopener noreferrer">
+                            View Résumé
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M7 17L17 7" />
@@ -147,24 +154,24 @@
                         <div class="bento-list">
                             <div class="bento-item">
                                 <span class="bento-category">Backend</span>
-                                <span class="bento-values">C# · ASP.NET Core · FastAPI</span>
+                                <span class="bento-values">C# · ASP.NET Core · FastAPI · LINQ</span>
                             </div>
                             <div class="bento-item">
                                 <span class="bento-category">Frontend</span>
-                                <span class="bento-values">Angular · React · JavaScript</span>
+                                <span class="bento-values">Angular · React · JavaScript · CSS3</span>
                             </div>
                             <div class="bento-item">
                                 <span class="bento-category">Databases</span>
-                                <span class="bento-values">PostgreSQL · MySQL · EF Core</span>
+                                <span class="bento-values">PostgreSQL · SQL Server · MySQL · EF Core</span>
                             </div>
                             <div class="bento-item">
-                                <span class="bento-category">AI / LLMs</span>
-                                <span class="bento-values">Azure OpenAI · Groq APIs</span>
+                                <span class="bento-category">AI &amp; Cloud</span>
+                                <span class="bento-values">Azure OpenAI · Tool Calling · Groq · Docker</span>
                             </div>
                         </div>
                         <div class="bento-footer">
                             <div class="location-tag">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                                     <circle cx="12" cy="10" r="3" />
@@ -177,288 +184,14 @@
             </div>
         </section>
 
-        <!-- ABOUT -->
-        <section class="section" id="about">
-            <div class="container">
-                <div class="section-tag">
-                    <span class="tag-number">01</span>
-                    <span class="tag-text">About</span>
-                </div>
-                <div class="about-grid">
-                    <div class="about-lead">
-                        <h2 class="section-title">
-                            Building across<br>the <span class="accent-italic">stack.</span>
-                        </h2>
-                    </div>
-                    <div class="about-body">
-                        <p>
-                            I recently completed my Master of Computer Applications (MCA) from Swami Rama Himalayan
-                            University, Dehradun.
-                            During my 6-month internship at Virtuevise Technologies, I had the opportunity to contribute
-                            to a live
-                            Dealership Management System, where I helped design and integrate an Azure OpenAI-based chat
-                            assistant
-                            with ASP.NET Core services.
-                        </p>
-                        <p>
-                            Alongside my internship, I have developed several full-stack and AI-driven applications to
-                            solve
-                            real problems — spanning authentication, REST APIs, relational databases, desktop software,
-                            and LLM integrations.
-                            I take pride in writing structured, maintainable code and understanding how the backend,
-                            frontend, and data layers work together.
-                        </p>
-                        <div class="highlights-row">
-                            <div class="highlight-item">
-                                <span class="hl-value">8.6</span>
-                                <span class="hl-label">MCA CGPA · SRHU</span>
-                            </div>
-                            <div class="highlight-item">
-                                <span class="hl-value">6 Mo.</span>
-                                <span class="hl-label">Production Internship</span>
-                            </div>
-                            <div class="highlight-item">
-                                <span class="hl-value">4+</span>
-                                <span class="hl-label">Major Projects</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PROJECTS -->
-        <section class="section section-darker" id="work">
-            <div class="container">
-                <div class="section-header-row">
-                    <div>
-                        <div class="section-tag">
-                            <span class="tag-number">02</span>
-                            <span class="tag-text">Featured Work</span>
-                        </div>
-                        <h2 class="section-title">Selected <span class="accent-italic">projects.</span></h2>
-                    </div>
-                    <a class="link-arrow" href="https://github.com/Surya0127ks" target="_blank" rel="noopener noreferrer">
-                        View all on GitHub
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.2">
-                            <path d="M7 17L17 7" />
-                            <path d="M7 7h10v10" />
-                        </svg>
-                    </a>
-                </div>
-
-                <div class="project-cards-grid">
-                    <!-- Project 1: QuizPulse -->
-                    <article class="project-card">
-                        <div class="project-card-header">
-                            <span class="project-badge">AI · Full Stack</span>
-                            <span class="project-num">01</span>
-                        </div>
-                        <h3 class="project-heading">QuizPulse</h3>
-                        <p class="project-desc">
-                            An AI-powered quiz generator that turns any entered topic into an interactive learning quiz
-                            in seconds.
-                            Built with an Angular frontend, ASP.NET Core API backend, JWT authentication, and Groq LLM
-                            integration.
-                        </p>
-                        <div class="project-tags">
-                            <span>Angular</span>
-                            <span>ASP.NET Core</span>
-                            <span>PostgreSQL</span>
-                            <span>Groq LLM</span>
-                        </div>
-                        <div class="project-card-actions">
-                            <a class="btn-card btn-card-primary" href="https://quizzy-by-ai.vercel.app/" target="_blank"
-                                rel="noopener noreferrer">
-                                Live Demo ↗
-                            </a>
-                            <a class="btn-card btn-card-ghost"
-                                href="https://github.com/Surya0127ks/Ai-powered-quiz-Generator" target="_blank"
-                                rel="noopener noreferrer">
-                                GitHub ↗
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Project 2: AI Task Assistant -->
-                    <article class="project-card">
-                        <div class="project-card-header">
-                            <span class="project-badge">AI · Backend API</span>
-                            <span class="project-num">02</span>
-                        </div>
-                        <h3 class="project-heading">AI Task Assistant</h3>
-                        <p class="project-desc">
-                            A natural-language task management assistant. Users give conversational instructions, and
-                            the LLM interprets
-                            the intent to execute tasks (create, update, query, prioritize) through structured FastAPI
-                            endpoints.
-                        </p>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>FastAPI</span>
-                            <span>SQLAlchemy</span>
-                            <span>Groq API</span>
-                        </div>
-                        <div class="project-card-actions">
-                            <a class="btn-card btn-card-ghost" href="https://github.com/Surya0127ks/-AI-Task-Assistant-"
-                                target="_blank" rel="noopener noreferrer">
-                                View Source Code ↗
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Project 3: Employee Activity Tracker -->
-                    <article class="project-card">
-                        <div class="project-card-header">
-                            <span class="project-badge">Desktop · Full Stack</span>
-                            <span class="project-num">03</span>
-                        </div>
-                        <h3 class="project-heading">Employee Activity Tracker</h3>
-                        <p class="project-desc">
-                            A cross-platform desktop monitoring utility for productivity analytics. Features automated
-                            screenshot capture,
-                            offline-first local caching, role-based access control (RBAC), and server syncing with a
-                            FastAPI backend.
-                        </p>
-                        <div class="project-tags">
-                            <span>Electron</span>
-                            <span>React</span>
-                            <span>FastAPI</span>
-                            <span>PostgreSQL</span>
-                        </div>
-                        <div class="project-card-actions">
-                            <a class="btn-card btn-card-ghost" href="https://github.com/Surya0127ks/Employee-tracker"
-                                target="_blank" rel="noopener noreferrer">
-                                View Source Code ↗
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Project 4: Minor Stroke Prediction -->
-                    <article class="project-card">
-                        <div class="project-card-header">
-                            <span class="project-badge">Machine Learning</span>
-                            <span class="project-num">04</span>
-                        </div>
-                        <h3 class="project-heading">Minor Stroke Prediction</h3>
-                        <p class="project-desc">
-                            A healthcare diagnostic model built to tackle severe class imbalance in stroke data.
-                            Utilized Conditional GAN (CTGAN) for tabular data augmentation before training a deep neural
-                            network (DNN), achieving 90.6% test accuracy.
-                        </p>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>CTGAN</span>
-                            <span>DNN</span>
-                            <span>scikit-learn</span>
-                        </div>
-                        <div class="project-card-actions">
-                            <span class="card-note">Documentation in Résumé</span>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- SKILLS -->
-        <section class="section" id="skills">
-            <div class="container">
-                <div class="section-header-row">
-                    <div>
-                        <div class="section-tag">
-                            <span class="tag-number">03</span>
-                            <span class="tag-text">Skills</span>
-                        </div>
-                        <h2 class="section-title">Technical <span class="accent-italic">toolkit.</span></h2>
-                    </div>
-                    <p class="section-subtitle">Core languages, frameworks, and tooling I use to develop applications.
-                    </p>
-                </div>
-
-                <div class="skills-grid">
-                    <div class="skill-box">
-                        <span class="skill-category-num">01</span>
-                        <h3 class="skill-box-title">Languages</h3>
-                        <div class="skill-pills">
-                            <span>C#</span>
-                            <span>Python</span>
-                            <span>JavaScript</span>
-                            <span>Java</span>
-                            <span>C</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-box">
-                        <span class="skill-category-num">02</span>
-                        <h3 class="skill-box-title">Backend</h3>
-                        <div class="skill-pills">
-                            <span>ASP.NET Core</span>
-                            <span>.NET Web API</span>
-                            <span>FastAPI</span>
-                            <span>Node.js</span>
-                            <span>Express.js</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-box">
-                        <span class="skill-category-num">03</span>
-                        <h3 class="skill-box-title">Frontend</h3>
-                        <div class="skill-pills">
-                            <span>Angular</span>
-                            <span>React</span>
-                            <span>HTML5</span>
-                            <span>CSS3 / Modern CSS</span>
-                            <span>Bootstrap</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-box">
-                        <span class="skill-category-num">04</span>
-                        <h3 class="skill-box-title">Databases & ORM</h3>
-                        <div class="skill-pills">
-                            <span>PostgreSQL</span>
-                            <span>MySQL</span>
-                            <span>Entity Framework Core</span>
-                            <span>SQLAlchemy</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-box">
-                        <span class="skill-category-num">05</span>
-                        <h3 class="skill-box-title">AI & GenAI</h3>
-                        <div class="skill-pills">
-                            <span>Azure OpenAI</span>
-                            <span>Groq APIs</span>
-                            <span>Prompt Engineering</span>
-                            <span>LLM Integration</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-box">
-                        <span class="skill-category-num">06</span>
-                        <h3 class="skill-box-title">Tools & Architecture</h3>
-                        <div class="skill-pills">
-                            <span>REST APIs</span>
-                            <span>JWT Auth</span>
-                            <span>RBAC</span>
-                            <span>Git & GitHub</span>
-                            <span>Postman</span>
-                            <span>Swagger</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- EXPERIENCE -->
         <section class="section section-darker" id="experience">
             <div class="container">
                 <div class="section-tag">
-                    <span class="tag-number">04</span>
+                    <span class="tag-number">01</span>
                     <span class="tag-text">Experience</span>
                 </div>
-                <h2 class="section-title">Professional <span class="accent-italic">experience.</span></h2>
+                <h2 class="section-title">Production <span class="accent-italic">experience.</span></h2>
 
                 <div class="timeline-wrap">
                     <div class="timeline-card">
@@ -477,24 +210,27 @@
                             </div>
 
                             <p class="timeline-desc">
-                                Contributed to the development of a production Dealership Management System (DMS)
-                                serving active automotive clients.
+                                Contributed to a live Dealership Management System (DMS) serving active automotive
+                                dealerships in production.
                             </p>
 
                             <ul class="timeline-bullets">
-                                <li>Integrated Azure OpenAI services with existing ASP.NET Core backend endpoints and
-                                    Angular frontend components.</li>
-                                <li>Implemented conversation memory and prompt templates to support context-aware,
-                                    multi-turn diagnostic and inventory queries.</li>
-                                <li>Assisted in debugging API performance bottlenecks, documenting integration
-                                    endpoints, and collaborating closely with senior engineers.</li>
+                                <li>Built an AI chat assistant with C#, ASP.NET Core, Angular, and Azure OpenAI
+                                    allowing users to query live business data in natural language.</li>
+                                <li>Implemented OpenAI tool calling to fetch real-time records across 6 DMS modules
+                                    (User, Vendor, Prospect, Inventory, Lease/Rental, Customer) via REST APIs.</li>
+                                <li>Designed structured prompts and multi-turn conversation memory so the assistant
+                                    retains context across follow-up queries.</li>
+                                <li>Debugged API and assistant edge cases, documenting root causes and fixes for the
+                                    engineering team.</li>
                             </ul>
 
                             <div class="timeline-tags">
+                                <span>C#</span>
                                 <span>ASP.NET Core</span>
-                                <span>Azure OpenAI</span>
                                 <span>Angular</span>
-                                <span>Prompt Engineering</span>
+                                <span>Azure OpenAI</span>
+                                <span>OpenAI Tool Calling</span>
                                 <span>REST APIs</span>
                             </div>
                         </div>
@@ -503,8 +239,321 @@
             </div>
         </section>
 
+        <!-- PROJECTS -->
+        <section class="section" id="work">
+            <div class="container">
+                <div class="section-header-row">
+                    <div>
+                        <div class="section-tag">
+                            <span class="tag-number">02</span>
+                            <span class="tag-text">Featured Work</span>
+                        </div>
+                        <h2 class="section-title">Selected <span class="accent-italic">projects.</span></h2>
+                    </div>
+                    <a class="link-arrow" href="https://github.com/Surya0127ks" target="_blank"
+                        rel="noopener noreferrer">
+                        View all on GitHub
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <path d="M7 17L17 7" />
+                            <path d="M7 7h10v10" />
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="project-cards-grid">
+                    <!-- Project 1: QuizPulse -->
+                    <article class="project-card">
+                        <div class="project-card-header">
+                            <span class="project-badge">AI · Full Stack</span>
+                            <span class="project-num">01</span>
+                        </div>
+                        <h3 class="project-heading">QuizPulse — AI Quiz Generator</h3>
+                        <div class="project-arch" aria-label="QuizPulse architecture">
+                            <span>Angular UI</span>
+                            <span class="arch-arrow">→</span>
+                            <span>ASP.NET Core API</span>
+                            <span class="arch-arrow">→</span>
+                            <span>Groq LLM</span>
+                            <span class="arch-arrow">→</span>
+                            <span>PostgreSQL</span>
+                        </div>
+                        <p class="project-desc">
+                            Full-stack quiz platform that generates up to 30 structured questions from any user prompt
+                            or topic. Includes JWT authentication, shareable quiz links, Docker support, and live
+                            deployment on Vercel.
+                        </p>
+                        <div class="project-tags">
+                            <span>Angular</span>
+                            <span>ASP.NET Core</span>
+                            <span>PostgreSQL</span>
+                            <span>Groq LLM</span>
+                            <span>Docker</span>
+                        </div>
+                        <div class="project-card-actions">
+                            <a class="btn-card btn-card-primary" href="https://quizzy-by-ai.vercel.app/" target="_blank"
+                                rel="noopener noreferrer">
+                                Live Demo ↗
+                            </a>
+                            <a class="btn-card btn-card-ghost"
+                                href="https://github.com/Surya0127ks/Ai-powered-quiz-Generator" target="_blank"
+                                rel="noopener noreferrer">
+                                GitHub ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Employee Activity Tracker -->
+                    <article class="project-card">
+                        <div class="project-card-header">
+                            <span class="project-badge">Desktop · Full Stack</span>
+                            <span class="project-num">02</span>
+                        </div>
+                        <h3 class="project-heading">Employee Activity Tracker</h3>
+                        <div class="project-arch" aria-label="Employee Activity Tracker architecture">
+                            <span>Electron + React</span>
+                            <span class="arch-arrow">→</span>
+                            <span>Offline Cache</span>
+                            <span class="arch-arrow">→</span>
+                            <span>FastAPI + RBAC</span>
+                            <span class="arch-arrow">→</span>
+                            <span>PostgreSQL</span>
+                        </div>
+                        <p class="project-desc">
+                            Cross-platform desktop monitoring utility packaged with Electron. Captures periodic
+                            screenshots, logs activity timelines, queues logs offline when disconnected, and syncs
+                            securely using JWT auth and role-based access control (RBAC).
+                        </p>
+                        <div class="project-tags">
+                            <span>Electron</span>
+                            <span>React</span>
+                            <span>FastAPI</span>
+                            <span>PostgreSQL</span>
+                            <span>JWT · RBAC</span>
+                        </div>
+                        <div class="project-card-actions">
+                            <a class="btn-card btn-card-ghost" href="https://github.com/Surya0127ks/Employee-tracker"
+                                target="_blank" rel="noopener noreferrer">
+                                View Source Code ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: AI Task Assistant -->
+                    <article class="project-card">
+                        <div class="project-card-header">
+                            <span class="project-badge">AI · Backend API</span>
+                            <span class="project-num">03</span>
+                        </div>
+                        <h3 class="project-heading">AI Task Assistant</h3>
+                        <div class="project-arch" aria-label="AI Task Assistant architecture">
+                            <span>Chat Input</span>
+                            <span class="arch-arrow">→</span>
+                            <span>Groq Intent Parser</span>
+                            <span class="arch-arrow">→</span>
+                            <span>FastAPI REST</span>
+                            <span class="arch-arrow">→</span>
+                            <span>SQLAlchemy</span>
+                        </div>
+                        <p class="project-desc">
+                            Conversational task manager powered by layered FastAPI endpoints. Users add, update,
+                            query, and delete tasks in plain English while the LLM resolves structured CRUD intent
+                            against a relational database.
+                        </p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>FastAPI</span>
+                            <span>SQLAlchemy</span>
+                            <span>Groq LLM</span>
+                        </div>
+                        <div class="project-card-actions">
+                            <a class="btn-card btn-card-ghost" href="https://github.com/Surya0127ks/AI-Task-Assistant"
+                                target="_blank" rel="noopener noreferrer">
+                                View Source Code ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Minor Stroke Prediction -->
+                    <article class="project-card">
+                        <div class="project-card-header">
+                            <span class="project-badge">Machine Learning</span>
+                            <span class="project-num">04</span>
+                        </div>
+                        <h3 class="project-heading">Minor Stroke Prediction</h3>
+                        <div class="project-arch" aria-label="Minor Stroke Prediction pipeline">
+                            <span>Clinical Dataset</span>
+                            <span class="arch-arrow">→</span>
+                            <span>CTGAN Balancing</span>
+                            <span class="arch-arrow">→</span>
+                            <span>Deep Neural Net</span>
+                            <span class="arch-arrow">→</span>
+                            <span>90.6% Acc</span>
+                        </div>
+                        <p class="project-desc">
+                            Healthcare diagnostic classifier built on an imbalanced stroke dataset. Applied Conditional
+                            Tabular GAN (CTGAN) oversampling to address minority-class skew prior to training a deep
+                            neural network (DNN), achieving 90.6% accuracy.
+                        </p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>CTGAN</span>
+                            <span>DNN</span>
+                            <span>scikit-learn</span>
+                        </div>
+                        <div class="project-card-actions">
+                            <a class="btn-card btn-card-ghost" href="Suryakant_Shah_Resume.pdf" target="_blank"
+                                rel="noopener noreferrer">
+                                Summary in Résumé ↗
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="section section-darker" id="skills">
+            <div class="container">
+                <div class="section-header-row">
+                    <div>
+                        <div class="section-tag">
+                            <span class="tag-number">03</span>
+                            <span class="tag-text">Skills</span>
+                        </div>
+                        <h2 class="section-title">Technical <span class="accent-italic">toolkit.</span></h2>
+                    </div>
+                    <p class="section-subtitle">Languages, frameworks, databases, and cloud tooling used in production
+                        and projects.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-box">
+                        <span class="skill-category-num">01</span>
+                        <h3 class="skill-box-title">Languages</h3>
+                        <div class="skill-pills">
+                            <span>C#</span>
+                            <span>Python</span>
+                            <span>JavaScript</span>
+                            <span>Java</span>
+                            <span>C</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-box">
+                        <span class="skill-category-num">02</span>
+                        <h3 class="skill-box-title">Backend &amp; APIs</h3>
+                        <div class="skill-pills">
+                            <span>ASP.NET Core</span>
+                            <span>.NET Web API</span>
+                            <span>FastAPI</span>
+                            <span>Node.js</span>
+                            <span>Express.js</span>
+                            <span>LINQ</span>
+                            <span>REST APIs</span>
+                            <span>JWT Auth</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-box">
+                        <span class="skill-category-num">03</span>
+                        <h3 class="skill-box-title">Frontend</h3>
+                        <div class="skill-pills">
+                            <span>Angular</span>
+                            <span>React</span>
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>Responsive UI</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-box">
+                        <span class="skill-category-num">04</span>
+                        <h3 class="skill-box-title">Databases &amp; ORM</h3>
+                        <div class="skill-pills">
+                            <span>PostgreSQL</span>
+                            <span>SQL Server</span>
+                            <span>MySQL</span>
+                            <span>Entity Framework Core</span>
+                            <span>SQLAlchemy</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-box">
+                        <span class="skill-category-num">05</span>
+                        <h3 class="skill-box-title">AI &amp; GenAI</h3>
+                        <div class="skill-pills">
+                            <span>Azure OpenAI</span>
+                            <span>OpenAI Tool Calling</span>
+                            <span>Groq APIs</span>
+                            <span>Prompt Engineering</span>
+                            <span>LLM Integration</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-box">
+                        <span class="skill-category-num">06</span>
+                        <h3 class="skill-box-title">Cloud, Tools &amp; CS</h3>
+                        <div class="skill-pills">
+                            <span>Docker</span>
+                            <span>AWS (EC2, S3, IAM)</span>
+                            <span>Git &amp; GitHub</span>
+                            <span>Postman</span>
+                            <span>Swagger</span>
+                            <span>OOP · DSA · DBMS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-tag">
+                    <span class="tag-number">04</span>
+                    <span class="tag-text">About</span>
+                </div>
+                <div class="about-grid">
+                    <div class="about-lead">
+                        <h2 class="section-title">
+                            Building across<br>the <span class="accent-italic">stack.</span>
+                        </h2>
+                    </div>
+                    <div class="about-body">
+                        <p>
+                            I completed my Master of Computer Applications (MCA) from Swami Rama Himalayan University,
+                            Dehradun with an 8.6 CGPA. During my 6-month internship at Virtuevise Technologies, I worked
+                            on a live Dealership Management System where I designed and integrated an Azure OpenAI
+                            assistant using tool calling across ASP.NET Core services and Angular.
+                        </p>
+                        <p>
+                            Beyond my internship, I have built full-stack web, desktop, and API applications spanning
+                            authentication, RBAC, relational data modeling, Dockerized deployments, and LLM
+                            integrations. I enjoy owning features end-to-end — from schema and API contracts to clean,
+                            responsive user interfaces.
+                        </p>
+                        <div class="highlights-row">
+                            <div class="highlight-item">
+                                <span class="hl-value">8.6</span>
+                                <span class="hl-label">MCA CGPA · SRHU</span>
+                            </div>
+                            <div class="highlight-item">
+                                <span class="hl-value">6 Mo.</span>
+                                <span class="hl-label">Production Internship</span>
+                            </div>
+                            <div class="highlight-item">
+                                <span class="hl-value">4+</span>
+                                <span class="hl-label">Full-Stack &amp; AI Projects</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- EDUCATION -->
-        <section class="section" id="education">
+        <section class="section section-darker" id="education">
             <div class="container">
                 <div class="section-tag">
                     <span class="tag-number">05</span>
@@ -540,7 +589,7 @@
                     </div>
 
                     <div class="cert-list">
-                        <h3 class="cert-title">Certifications</h3>
+                        <h3 class="cert-title">Training &amp; Certifications</h3>
                         <div class="cert-card">
                             <span class="cert-year">2025</span>
                             <div>
@@ -572,21 +621,18 @@
             <div class="container">
                 <div class="contact-box">
                     <div class="contact-inner">
-                        <div class="section-tag tag-light">
+                        <div class="section-tag">
                             <span class="tag-number">06</span>
                             <span class="tag-text">Contact</span>
                         </div>
                         <h2 class="contact-headline">Let's <span class="accent-italic">connect.</span></h2>
                         <p class="contact-sub">
-                            I am actively seeking software development roles (Full Stack, Backend, or AI-integrated
-                            applications).
-                            Whether you have an opening or would like to discuss my projects, I'd welcome the chance to
-                            talk.
+                            I am actively seeking full-time software development roles across Full-Stack (.NET / Angular
+                            / React), Backend (ASP.NET Core / FastAPI), and AI-integrated applications. Feel free to
+                            email me directly or copy my address below.
                         </p>
                         <div class="contact-actions">
-                            <a class="btn btn-primary btn-large"
-                                href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Suryakants280%40gmail.com"
-                                target="_blank" rel="noopener noreferrer">
+                            <a class="btn btn-primary btn-large" href="mailto:Suryakants280@gmail.com">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <rect width="20" height="16" x="2" y="4" rx="2" />
@@ -594,10 +640,19 @@
                                 </svg>
                                 Suryakants280@gmail.com
                             </a>
+                            <button class="btn btn-secondary btn-large" id="copy-email-btn" type="button"
+                                data-copy-email="Suryakants280@gmail.com" aria-label="Copy email address">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                                </svg>
+                                <span id="copy-email-label">Copy Email</span>
+                            </button>
                             <a class="btn btn-secondary btn-large"
                                 href="https://www.linkedin.com/in/suryakant-shah43a142248/" target="_blank"
                                 rel="noopener noreferrer">
-                                LinkedIn Profile ↗
+                                LinkedIn ↗
                             </a>
                         </div>
                     </div>

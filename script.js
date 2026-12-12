@@ -84,6 +84,55 @@
     });
   }
 
+  // --- One-Click Copy Email ---
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  const copyEmailLabel = document.getElementById('copy-email-label');
+
+  if (copyEmailBtn && copyEmailLabel) {
+    let copyTimer = null;
+
+    const showCopiedState = () => {
+      copyEmailBtn.classList.add('is-copied');
+      copyEmailLabel.textContent = 'Copied!';
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        copyEmailBtn.classList.remove('is-copied');
+        copyEmailLabel.textContent = 'Copy Email';
+      }, 2000);
+    };
+
+    const fallbackCopy = (text) => {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        if (document.execCommand('copy')) {
+          showCopiedState();
+        }
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    };
+
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.dataset.copyEmail || 'Suryakants280@gmail.com';
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(email);
+          showCopiedState();
+          return;
+        } catch {
+          // Fall through to legacy textarea copy if clipboard permission is denied.
+        }
+      }
+      fallbackCopy(email);
+    });
+  }
+
   // --- Topbar Scroll State, Progress Bar & Active Nav Spy ---
   const topbar = document.querySelector('.topbar');
   const scrollProgress = document.getElementById('scroll-progress');
@@ -144,12 +193,12 @@
     // 1. Scroll Reveal Animations
     const revealGroups = [
       { selector: '.section > .container > .section-tag, .section > .container > .section-title, .section-header-row, .about-lead', step: 0 },
-      { selector: '.about-body p', step: 85 },
-      { selector: '.highlight-item', step: 85 },
-      { selector: '.project-card', step: 90 },
-      { selector: '.skill-box', step: 70 },
       { selector: '.timeline-card', step: 0 },
-      { selector: '.edu-card, .cert-list', step: 85 },
+      { selector: '.project-card', step: 80 },
+      { selector: '.skill-box', step: 60 },
+      { selector: '.about-body p', step: 80 },
+      { selector: '.highlight-item', step: 80 },
+      { selector: '.edu-card, .cert-list', step: 80 },
       { selector: '.contact-box', step: 0 }
     ];
 
@@ -167,7 +216,7 @@
           return;
         }
         if (step > 0) {
-          el.style.setProperty('--reveal-delay', `${Math.min(index * step, 280)}ms`);
+          el.style.setProperty('--reveal-delay', `${Math.min(index * step, 240)}ms`);
         }
         el.classList.add('reveal-ready');
         revealElements.push(el);
@@ -213,52 +262,7 @@
       }, { passive: true });
     }
 
-    // 2. Smooth Metric Count-Up for Highlights & CGPA Scores
-    const counterEls = document.querySelectorAll('.hl-value, .score-num');
-    if (counterEls.length > 0) {
-      const animateCount = (el) => {
-        const originalText = el.textContent.trim();
-        const match = originalText.match(/^(\d+(?:\.\d+)?)(.*)$/);
-        if (!match) {
-          return;
-        }
-
-        const target = parseFloat(match[1]);
-        const decimals = match[1].includes('.') ? match[1].split('.')[1].length : 0;
-        const suffix = match[2] || '';
-        const duration = 820;
-        const start = performance.now();
-
-        const step = (now) => {
-          const progress = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          if (progress < 1) {
-            el.textContent = (target * eased).toFixed(decimals) + suffix;
-            window.requestAnimationFrame(step);
-          } else {
-            el.textContent = originalText;
-          }
-        };
-
-        window.requestAnimationFrame(step);
-      };
-
-      const counterObserver = new IntersectionObserver(
-        (entries, obs) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              animateCount(entry.target);
-              obs.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.25 }
-      );
-
-      counterEls.forEach((el) => counterObserver.observe(el));
-    }
-
-    // 3. Subtle Pointer Spotlight on Cards (Desktop Fine Pointers)
+    // 2. Subtle Pointer Spotlight on Cards (Desktop Fine Pointers)
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       const spotlightCards = document.querySelectorAll('.bento-card, .project-card, .skill-box, .edu-card');
       spotlightCards.forEach((card) => {
