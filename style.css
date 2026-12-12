@@ -560,15 +560,15 @@ img, svg {
 
 @media (min-width: 768px) {
   .hero {
-    padding-top: var(--space-8);
-    padding-bottom: var(--space-10);
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-8);
   }
 }
 
 @media (min-width: 1024px) {
   .hero {
-    padding-top: var(--space-10);
-    padding-bottom: var(--space-12);
+    padding-top: var(--space-6);
+    padding-bottom: 72px;
   }
 }
 
