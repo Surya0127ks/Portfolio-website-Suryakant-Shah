@@ -198,7 +198,7 @@
     const scriptLines = [
       {
         cmd: 'whoami',
-        output: 'Suryakant Shah, MCA student & full-stack developer'
+        output: 'Suryakant Shah, MCA graduate & full-stack developer'
       },
       {
         cmd: 'cat education.txt',
