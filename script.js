@@ -198,11 +198,11 @@
     const scriptLines = [
       {
         cmd: 'whoami',
-        output: 'Suryakant Shah — MCA Fresher & Learner'
+        output: 'Suryakant Shah, MCA student & full-stack developer'
       },
       {
         cmd: 'cat education.txt',
-        output: 'MCA @ SRHU (2024–2026) · CGPA: 8.6 / 10 · 6 Mo. Intern'
+        output: 'MCA @ SRHU (2024-2026) · CGPA: 8.6 / 10 · 6-month intern at Virtuevise'
       },
       {
         cmd: 'cat learning.json',
@@ -210,7 +210,7 @@
       },
       {
         cmd: 'status --goal',
-        output: 'Looking for a fresher developer role to learn & contribute'
+        output: 'Open to fresher developer roles. Fast learner, ships real projects.'
       }
     ];
 
