@@ -202,11 +202,11 @@
       },
       {
         cmd: 'cat experience.txt',
-        output: 'Virtuevise Technologies (6-Mo. Intern) · AI Chat Assistant in Live DMS'
+        output: 'Virtuevise Technologies (5-Mo. Intern) · AI Chat Assistant in Live DMS'
       },
       {
         cmd: 'cat stack.json',
-        output: '{ core: ["C#", "ASP.NET Core", "Angular", "PostgreSQL"], ai: ["Azure OpenAI", "Tool Calling", "Groq"], more: ["React", "Python"] }'
+        output: '{ core: ["C#", "ASP.NET Core", "Angular", "SQL Server", "PostgreSQL"], ai: ["Azure OpenAI", "Groq"], more: ["React", "Python"] }'
       },
       {
         cmd: 'status --goal',
